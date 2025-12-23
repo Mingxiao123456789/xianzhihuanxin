@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平台公告 - 城科闲置"焕"新站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #5A7FBD;      
+            --secondary: #c4c8a9;   
+            --background: #f8f3ea;   
+            --accent: #bdcecd;       
+            --dark: #3a4a6b;         
+            --light: #ffffff;        
+            --gray: #8a8e8d;        
+            --gray-light: #e9e7e3;   
+            --success: #7ba77f;      
+            --warning: #d4a762;     
+            --danger: #c17c74;       
+            
+            --border-radius: 12px;
+            --box-shadow: 0 6px 20px rgba(90, 127, 189, 0.08);
+            --box-shadow-hover: 0 12px 30px rgba(90, 127, 189, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--dark);
+            line-height: 1.7;
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+  
+        header {
+            background-color: var(--light);
+            box-shadow: 0 4px 12px rgba(90, 127, 189, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-top {
+            background-color: var(--light);
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .header-top-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-bottom {
+            background-color: var(--light);
+        }
+        
+        .header-bottom-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+        
+        .logo-placeholder {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(90, 127, 189, 0.2);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-subtitle {
+            font-size: 12px;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            margin-top: 2px;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 14px 24px;
+            border: 1px solid var(--gray-light);
+            border-radius: 30px;
+            font-size: 15px;
+            transition: var(--transition);
+            background-color: var(--light);
+            padding-right: 60px;
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            color: var(--dark);
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(90, 127, 189, 0.15);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-btn:hover {
+            background-color: #4a6fa5;
+            transform: translateY(-1px);
+        }
+        
+      
+        .user-actions {
+            display: flex;
+            gap: 12px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+     
+        .main-nav {
+            padding: 18px 0;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            justify-content: center;
+            white-space: nowrap;
+            flex-wrap: wrap;
+        }
+        
+        .main-nav a {
+            display: inline-block;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            border-radius: 30px;
+            transition: var(--transition);
+            position: relative;
+            font-size: 16px;
+        }
+        
+        .main-nav a:hover, .main-nav a.active {
+            background-color: rgba(90, 127, 189, 0.08);
+            color: var(--primary);
+        }
+        
+        .main-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4a6fa5;
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #b3b795;
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .btn-accent:hover {
+            background-color: #a8bbb9;
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        main {
+            max-width: 1280px;
+            margin: 50px auto;
+            padding: 0 40px;
+        }
+ 
+  
+        section {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-light);
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+            background-color: rgba(90, 127, 189, 0.1);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+
+      .page-header {
+            background: linear-gradient(135deg, rgba(90, 127, 189, 0.08) 0%, rgba(189, 206, 205, 0.08) 100%);
+            border-radius: var(--border-radius);
+            padding: 150px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            background-image: url('平台公告.png');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(90, 127, 189, 0.05) 0%, transparent 70%);
+        }
+        
+        .page-title {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .page-description {
+            color: white;
+            font-size: 1.2rem;
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+ 
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 24px;
+            color: white;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-column a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 400;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #4a5568;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 70px;
+            padding-top: 30px;
+            border-top: 1px solid #4a5568;
+            color: #b0b7c3;
+            font-size: 0.9rem;
+        }
+  
+        @media (max-width: 1200px) {
+            .announcement-grid,
+            .activity-grid,
+            .rule-categories,
+            .feedback-categories,
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header-top-container,
+            .header-bottom-container {
+                padding: 15px 20px;
+            }
+            
+            .search-container {
+                margin: 0 20px;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .main-nav ul {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .main-nav a {
+                padding: 10px 18px;
+                font-size: 15px;
+            }
+            
+            .page-header {
+                padding: 40px 30px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo-container {
+                align-self: flex-start;
+            }
+            
+            .search-container {
+                width: 100%;
+                max-width: 100%;
+                margin: 10px 0;
+            }
+            
+            .user-actions {
+                align-self: flex-start;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .announcement-grid,
+            .activity-grid,
+            .rule-categories,
+            .feedback-categories,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+                margin-bottom: 30px;
+            }
+            
+            .header-top-container,
+            .header-bottom-container,
+            main,
+            .footer-container {
+                padding: 0 20px;
+            }
+            
+            .main-nav {
+                padding: 15px 0;
+            }
+            
+            .main-nav ul {
+                justify-content: flex-start;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .user-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .user-actions .btn {
+                width: 100%;
+            }
+            
+            .logo-text .logo-title {
+                font-size: 1.8rem;
+            }
+            
+            .logo-placeholder {
+                width: 42px;
+                height: 42px;
+                font-size: 20px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+   
+        .announcement-types {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .type-btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: 1.5px solid var(--gray-light);
+            background-color: white;
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .type-btn:hover, .type-btn.active {
+            border-color: var(--primary);
+            background-color: rgba(90, 127, 189, 0.08);
+            color: var(--primary);
+        }
+        
+      
+        .announcement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .announcement-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .announcement-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .announcement-card.important {
+            border-top-color: var(--warning);
+        }
+        
+        .announcement-card.update {
+            border-top-color: var(--accent);
+        }
+        
+        .announcement-card.system {
+            border-top-color: var(--secondary);
+        }
+        
+        .announcement-header {
+            padding: 25px 25px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .announcement-badge {
+            padding: 5px 12px;
+            background-color: rgba(90, 127, 189, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .announcement-card.important .announcement-badge {
+            background-color: rgba(212, 167, 98, 0.1);
+            color: var(--warning);
+        }
+        
+        .announcement-card.update .announcement-badge {
+            background-color: rgba(189, 206, 205, 0.2);
+            color: var(--accent);
+        }
+        
+        .announcement-card.system .announcement-badge {
+            background-color: rgba(196, 200, 169, 0.2);
+            color: var(--secondary);
+        }
+        
+        .announcement-date {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .announcement-content {
+            padding: 0 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .announcement-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .announcement-text {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .announcement-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .announcement-actions button {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .activity-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-hover);
+            border-color: var(--accent);
+        }
+        
+        .activity-card.featured {
+            border-color: var(--warning);
+        }
+        
+        .activity-image {
+            height: 200px;
+            background-color: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        
+
+        .activity-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.05) 100%);
+        }
+        
+        .activity-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .status-ongoing {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .status-upcoming {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .status-ended {
+            background-color: var(--gray);
+            color: white;
+        }
+        
+        .activity-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .activity-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .activity-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .activity-text {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .activity-dates {
+            background-color: rgba(189, 206, 205, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .date-item {
+            text-align: center;
+        }
+        
+        .date-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .date-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .activity-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+   
+        .rule-categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .rule-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid transparent;
+        }
+        
+        .rule-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-hover);
+            border-color: var(--accent);
+        }
+        
+        .rule-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(90, 127, 189, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+        
+        .rule-card:hover .rule-icon {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .rule-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .rule-text {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .rule-list {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .rule-list-item {
+            margin-bottom: 12px;
+            padding-left: 24px;
+            position: relative;
+            color: var(--gray);
+        }
+        
+        .rule-list-item:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 24px;
+            line-height: 1;
+        }
+        
+ 
+        .update-timeline {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .update-timeline:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            height: 100%;
+            width: 2px;
+            background-color: var(--gray-light);
+        }
+        
+        .update-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .update-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .update-date {
+            position: absolute;
+            left: -50px;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .update-content {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .update-version {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .update-date-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .update-features {
+            margin-bottom: 20px;
+        }
+        
+        .update-feature-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .update-feature-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .update-feature-list li {
+            margin-bottom: 8px;
+            color: var(--gray);
+            padding-left: 10px;
+            position: relative;
+        }
+        
+        .update-feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: -10px;
+            color: var(--success);
+        }
+        
+        .update-bugs {
+            background-color: rgba(193, 124, 116, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .update-bugs-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .update-bugs-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .update-bugs-list li {
+            margin-bottom: 8px;
+            color: var(--gray);
+            padding-left: 10px;
+            position: relative;
+        }
+        
+        .update-bugs-list li:before {
+            content: '•';
+            position: absolute;
+            left: -10px;
+            color: var(--danger);
+        }
+        
+
+        .feedback-categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .feedback-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid transparent;
+        }
+        
+        .feedback-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+            border-color: var(--accent);
+        }
+        
+        .feedback-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(90, 127, 189, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin: 0 auto 15px;
+            transition: var(--transition);
+        }
+        
+        .feedback-card:hover .feedback-icon {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .feedback-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .feedback-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+   
+        .feedback-form {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            font-size: 15px;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(90, 127, 189, 0.15);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 40px;
+        }
+        
+      
+        .announcement-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1.5px solid var(--gray-light);
+            background-color: white;
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+  
+        .view-more-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .view-more-btn {
+            padding: 12px 36px;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+      
+        .platform-status {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .status-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: rgba(90, 127, 189, 0.05);
+        }
+        
+        .status-label {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+        
+        .status-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .status-change {
+            font-size: 0.85rem;
+            color: var(--success);
+        }
+        
+        .status-change.negative {
+            color: var(--danger);
+        }
+        
+       
+        .important-banner {
+            background-color: rgba(212, 167, 98, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 25px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .banner-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--warning);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        
+        .banner-content {
+            flex: 1;
+        }
+        
+        .banner-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .banner-text {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+ 
+        <div class="header-top">
+            <div class="header-top-container">
+                <div class="logo-container">
+            
+                    <div class=""><img src="logo.png" alt="" style="height: 50px; vertical-align: middle;">
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-title">城科闲置"焕"新站</div>
+                        <div class="logo-subtitle">CAMPUS REVIVAL STATION</div>
+                    </div>
+                </div>
+                
+           
+                <div class="search-container">
+                    <input type="text" class="search-box" placeholder="搜索公告、活动、更新日志...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="user-actions">
+                    <button class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> 登录</button>
+                    <button class="btn btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i> 注册</button>
+                </div>
+            </div>
+        </div>
+        
+     
+        <div class="header-bottom">
+            <div class="header-bottom-container">
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="首页.html"><i class="fas fa-home"></i> 首页</a></li>
+                        <li><a href="闲置市场.html"><i class="fas fa-store"></i> 闲置市场</a></li>
+                        <li><a href="焕新广场.html"><i class="fas fa-users"></i> 焕新广场</a></li>
+                        <li><a href="我的空间.html"><i class="fas fa-user-circle"></i> 我的空间</a></li>
+                        <li><a href="交易指南.html"><i class="fas fa-book-open"></i> 交易指南</a></li>
+                        <li><a href="平台公告.html" class="active"><i class="fas fa-bullhorn"></i> 平台公告</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+ 
+    <main>
+  
+        <section class="page-header">
+            <h1 class="page-title"></h1>
+            <p class="page-description"></p>
+        </section>
+        
+        <section>
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> 平台状态</h2>
+            
+            <div class="platform-status">
+                <div class="status-item">
+                    <div class="status-label">平台正常运行</div>
+                    <div class="status-value">99.8%</div>
+                    <div class="status-change positive"><i class="fas fa-arrow-up"></i> 0.2% 本月</div>
+                </div>
+                
+                <div class="status-item">
+                    <div class="status-label">今日活跃用户</div>
+                    <div class="status-value">1,248</div>
+                    <div class="status-change positive"><i class="fas fa-arrow-up"></i> 12% 昨日</div>
+                </div>
+                
+                <div class="status-item">
+                    <div class="status-label">今日新增商品</div>
+                    <div class="status-value">86</div>
+                    <div class="status-change positive"><i class="fas fa-arrow-up"></i> 8% 昨日</div>
+                </div>
+                
+                <div class="status-item">
+                    <div class="status-label">今日成功交易</div>
+                    <div class="status-value">42</div>
+                    <div class="status-change positive"><i class="fas fa-arrow-up"></i> 5% 昨日</div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="important-banner">
+            <div class="banner-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="banner-content">
+                <h3 class="banner-title">平台维护通知</h3>
+                <p class="banner-text">为提升服务质量，平台将于本周六（11月25日）凌晨2:00-5:00进行系统维护。维护期间网站将无法访问，请提前安排好交易时间。感谢您的理解与支持！</p>
+                <button class="btn btn-outline">查看详情</button>
+            </div>
+        </div>
+        
+        <div class="announcement-types">
+            <button class="type-btn active" data-type="all"><i class="fas fa-th"></i> 全部公告</button>
+            <button class="type-btn" data-type="important"><i class="fas fa-exclamation-circle"></i> 重要公告</button>
+            <button class="type-btn" data-type="update"><i class="fas fa-sync-alt"></i> 更新日志</button>
+            <button class="type-btn" data-type="activity"><i class="fas fa-calendar-alt"></i> 活动通知</button>
+            <button class="type-btn" data-type="rule"><i class="fas fa-book"></i> 规则说明</button>
+            <button class="type-btn" data-type="system"><i class="fas fa-cog"></i> 系统公告</button>
+        </div>
+        
+        <div class="announcement-filters">
+            <select class="filter-select" id="timeFilter">
+                <option value="all">全部时间</option>
+                <option value="week">最近一周</option>
+                <option value="month">最近一个月</option>
+                <option value="quarter">最近三个月</option>
+            </select>
+            
+            <select class="filter-select" id="sortFilter">
+                <option value="newest">最新发布</option>
+                <option value="oldest">最早发布</option>
+                <option value="important">重要优先</option>
+            </select>
+            
+            <button class="btn btn-outline" id="resetFiltersBtn">重置筛选</button>
+        </div>
+        
+        <section>
+            <h2 class="section-title"><i class="fas fa-bullhorn"></i> 最新公告</h2>
+            
+            <div class="announcement-grid">
+                <div class="announcement-card important">
+                    <div class="announcement-header">
+                        <div class="announcement-badge">重要公告</div>
+                        <div class="announcement-date">2025-11-20</div>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">平台信用体系升级通知</h3>
+                        <p class="announcement-text">为提升交易安全性，平台将于12月1日起启用全新的信用评价体系。新体系将更全面反映用户交易行为，包括交易及时性、商品描述准确性、沟通态度等多个维度。</p>
+                        <div class="announcement-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">立即了解</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="announcement-card update">
+                    <div class="announcement-header">
+                        <div class="announcement-badge">更新日志</div>
+                        <div class="announcement-date">2025-11-18</div>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">v2.3.0版本更新发布</h3>
+                        <p class="announcement-text">本次更新主要优化了商品发布流程，新增图片批量上传功能，改进消息通知系统，修复了已知的页面加载问题。建议所有用户及时更新APP或刷新网页版本。</p>
+                        <div class="announcement-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">更新日志</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="announcement-card system">
+                    <div class="announcement-header">
+                        <div class="announcement-badge">系统公告</div>
+                        <div class="announcement-date">2025-11-15</div>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">服务器迁移完成通知</h3>
+                        <p class="announcement-text">平台已完成服务器迁移工作，新服务器将提供更稳定的服务和更快的响应速度。如您在使用过程中遇到任何问题，请通过问题反馈渠道联系我们。</p>
+                        <div class="announcement-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">反馈问题</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <div class="announcement-badge">一般公告</div>
+                        <div class="announcement-date">2025-11-12</div>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">冬季校园交易安全月活动启动</h3>
+                        <p class="announcement-text">为提高同学们的交易安全意识，平台将于11月15日至12月15日开展"冬季交易安全月"活动。期间将举办安全知识竞赛、分享交易经验等多种形式的活动。</p>
+                        <div class="announcement-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">参与活动</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="announcement-card important">
+                    <div class="announcement-header">
+                        <div class="announcement-badge">重要公告</div>
+                        <div class="announcement-date">2023-11-10</div>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">关于防范交易诈骗的重要提醒</h3>
+                        <p class="announcement-text">近期发现少数诈骗分子假冒平台用户进行交易诈骗。平台提醒各位同学：务必使用平台聊天功能沟通，拒绝提前支付，选择公共场所当面交易，保护个人财产安全。</p>
+                        <div class="announcement-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">安全指南</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="announcement-card update">
+                    <div class="announcement-header">
+                        <div class="announcement-badge">更新日志</div>
+                        <div class="announcement-date">2025-11-05</div>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">v2.2.1版本Bug修复更新</h3>
+                        <p class="announcement-text">修复了商品搜索功能在某些情况下的异常问题，优化了移动端页面加载速度，改进了消息通知的推送机制。建议所有用户及时更新以获得更好的使用体验。</p>
+                        <div class="announcement-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">更新日志</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-more-container">
+                <button class="btn btn-outline view-more-btn" id="viewMoreAnnouncementsBtn">查看更多公告 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <section>
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> 活动通知</h2>
+            
+            <div class="activity-grid">
+                <div class="activity-card featured">
+                    <div class="activity-image" style="background-color: #f2f5eb;background-image: url('毕业闲置特卖会.png')">
+                        <i class=""></i>
+                        <div class="activity-status status-upcoming">即将开始</div>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">毕业季闲置特卖会</h3>
+                        <div class="activity-meta">
+                            <span><i class="far fa-calendar"></i> 2025年6月</span>
+                            <span><i class="fas fa-users"></i> 预计500+人参与</span>
+                        </div>
+                        <p class="activity-text">面向全校毕业生的闲置物品特卖活动，提供专属展位和流量扶持，帮助毕业生快速处理闲置物品，轻松离校。</p>
+                        
+                        <div class="activity-dates">
+                            <div class="date-item">
+                                <div class="date-label">开始时间</div>
+                                <div class="date-value">6月1日</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-label">结束时间</div>
+                                <div class="date-value">6月30日</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">立即报名</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-image" style="background-color: #f5f1e8;background-image: url('暖冬特辑.jpg')">
+                        <i class=""></i>
+                        <div class="activity-status status-ongoing">进行中</div>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">冬季暖心交易节</h3>
+                        <div class="activity-meta">
+                            <span><i class="far fa-calendar"></i> 2025年11-12月</span>
+                            <span><i class="fas fa-users"></i> 300+人已参与</span>
+                        </div>
+                        <p class="activity-text">冬季专属交易活动，推出交易补贴、运费优惠等多种福利，让闲置物品在寒冷的冬天也能找到温暖的新家。</p>
+                        
+                        <div class="activity-dates">
+                            <div class="date-item">
+                                <div class="date-label">开始时间</div>
+                                <div class="date-value">11月15日</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-label">结束时间</div>
+                                <div class="date-value">12月31日</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">参与活动</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-image" style="background-color: #f0f2eb;background-image: url('交易达人.jpg')">
+                        <i class=""></i>
+                        <div class="activity-status status-ongoing">进行中</div>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">校园交易达人评选</h3>
+                        <div class="activity-meta">
+                            <span><i class="far fa-calendar"></i> 2025年11-12月</span>
+                            <span><i class="fas fa-users"></i> 150+人报名</span>
+                        </div>
+                        <p class="activity-text">评选校园交易达人，根据交易数量、好评率、社区贡献等维度评选，获奖者将获得平台专属认证和丰厚奖励。</p>
+                        
+                        <div class="activity-dates">
+                            <div class="date-item">
+                                <div class="date-label">报名截止</div>
+                                <div class="date-value">11月30日</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-label">结果公布</div>
+                                <div class="date-value">12月15日</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">我要报名</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-image" style="background-color: #f0f2f2;background-image: url('开学季.jpg')">
+                        <i class=""></i>
+                        <div class="activity-status status-ended">已结束</div>
+                    </div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">迎新季·新生福利周</h3>
+                        <div class="activity-meta">
+                            <span><i class="far fa-calendar"></i> 2025年9月</span>
+                            <span><i class="fas fa-users"></i> 800+人参与</span>
+                        </div>
+                        <p class="activity-text">面向新生的专属福利活动，提供新人优惠券、学长学姐推荐好物、宿舍神器专区等，帮助新生快速适应校园生活。</p>
+                        
+                        <div class="activity-dates">
+                            <div class="date-item">
+                                <div class="date-label">开始时间</div>
+                                <div class="date-value">9月1日</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-label">结束时间</div>
+                                <div class="date-value">9月30日</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-actions">
+                            <button class="btn btn-outline">查看详情</button>
+                            <button class="btn btn-primary">活动回顾</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-more-container">
+                <button class="btn btn-outline view-more-btn" id="viewMoreActivitiesBtn">查看更多活动 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+      
+        <section>
+            <h2 class="section-title"><i class="fas fa-sync-alt"></i> 更新日志</h2>
+            
+            <div class="update-timeline">
+                <div class="update-item">
+                    <div class="update-date">v2.3</div>
+                    <div class="update-content">
+                        <div class="update-version">v2.3.0 <span style="font-size: 0.9rem; color: var(--gray); font-weight: normal;">- 商品发布优化</span></div>
+                        <div class="update-date-text">2025年11月18日发布</div>
+                        
+                        <div class="update-features">
+                            <div class="update-feature-title"><i class="fas fa-plus-circle"></i> 新增功能</div>
+                            <ul class="update-feature-list">
+                                <li>商品图片批量上传功能，支持最多6张图片同时上传</li>
+                                <li>新增商品发布草稿箱，支持保存未完成的商品信息</li>
+                                <li>消息通知系统升级，支持分类和关键词过滤</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="update-features">
+                            <div class="update-feature-title"><i class="fas fa-wrench"></i> 功能优化</div>
+                            <ul class="update-feature-list">
+                                <li>优化商品搜索算法，提升搜索结果准确性</li>
+                                <li>改进移动端页面加载速度，提升用户体验</li>
+                                <li>增强聊天系统的稳定性，减少消息丢失</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="update-bugs">
+                            <div class="update-bugs-title"><i class="fas fa-bug"></i> 问题修复</div>
+                            <ul class="update-bugs-list">
+                                <li>修复了商品详情页图片轮播卡顿的问题</li>
+                                <li>修复了部分浏览器下页面布局错乱的问题</li>
+                                <li>修复了消息通知重复推送的问题</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="update-item">
+                    <div class="update-date">v2.2</div>
+                    <div class="update-content">
+                        <div class="update-version">v2.2.1 <span style="font-size: 0.9rem; color: var(--gray); font-weight: normal;">- Bug修复更新</span></div>
+                        <div class="update-date-text">2025年11月5日发布</div>
+                        
+                        <div class="update-features">
+                            <div class="update-feature-title"><i class="fas fa-wrench"></i> 功能优化</div>
+                            <ul class="update-feature-list">
+                                <li>优化了商品搜索功能的响应速度</li>
+                                <li>改进了移动端页面的适配性</li>
+                                <li>提升了消息推送的及时性</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="update-bugs">
+                            <div class="update-bugs-title"><i class="fas fa-bug"></i> 问题修复</div>
+                            <ul class="update-bugs-list">
+                                <li>修复了商品搜索在某些情况下的异常问题</li>
+                                <li>修复了iOS设备上部分按钮点击无效的问题</li>
+                                <li>修复了夜间模式下文字对比度不足的问题</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="update-item">
+                    <div class="update-date">v2.2</div>
+                    <div class="update-content">
+                        <div class="update-version">v2.2.0 <span style="font-size: 0.9rem; color: var(--gray); font-weight: normal;">- 社区功能升级</span></div>
+                        <div class="update-date-text">2025年10月20日发布</div>
+                        
+                        <div class="update-features">
+                            <div class="update-feature-title"><i class="fas fa-plus-circle"></i> 新增功能</div>
+                            <ul class="update-feature-list">
+                                <li>新增"焕新广场"社区功能，支持动态发布和互动</li>
+                                <li>新增求购专区，用户可以发布求购需求</li>
+                                <li>新增用户等级和成就系统</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="update-features">
+                            <div class="update-feature-title"><i class="fas fa-wrench"></i> 功能优化</div>
+                            <ul class="update-feature-list">
+                                <li>优化了商品分类系统，增加更多细分分类</li>
+                                <li>改进了用户个人空间的设计和功能</li>
+                                <li>提升了平台整体性能和稳定性</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-more-container">
+                <button class="btn btn-outline view-more-btn" id="viewMoreUpdatesBtn">查看更多更新日志 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+  
+        <section>
+            <h2 class="section-title"><i class="fas fa-book"></i> 规则说明</h2>
+            
+            <div class="rule-categories">
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="rule-title">用户行为规范</h3>
+                    <p class="rule-text">明确用户在使用平台时的行为准则，维护良好的社区环境。</p>
+                    <div class="rule-list">
+                        <div class="rule-list-item">使用真实信息注册，不得冒用他人身份</div>
+                        <div class="rule-list-item">发布信息需真实准确，不得虚假宣传</div>
+                        <div class="rule-list-item">尊重其他用户，不得辱骂、骚扰他人</div>
+                        <div class="rule-list-item">遵守校园规章制度和国家法律法规</div>
+                    </div>
+                    <button class="btn btn-outline">查看完整规则</button>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3 class="rule-title">商品发布规则</h3>
+                    <p class="rule-text">规范商品发布行为，确保商品信息真实有效。</p>
+                    <div class="rule-list">
+                        <div class="rule-list-item">商品标题需清晰明确，不得含有误导信息</div>
+                        <div class="rule-list-item">必须上传清晰实物图片，不得使用网图</div>
+                        <div class="rule-list-item">详细描述商品状态、瑕疵和使用情况</div>
+                        <div class="rule-list-item">禁止发布违禁品、假冒伪劣商品</div>
+                    </div>
+                    <button class="btn btn-outline">查看完整规则</button>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="rule-title">交易规则</h3>
+                    <p class="rule-text">规范交易流程，保障买卖双方权益。</p>
+                    <div class="rule-list">
+                        <div class="rule-list-item">建议选择校园公共场所当面交易</div>
+                        <div class="rule-list-item">交易前仔细沟通，确认商品细节</div>
+                        <div class="rule-list-item">当面验货后再完成付款</div>
+                        <div class="rule-list-item">交易完成后及时确认并评价</div>
+                    </div>
+                    <button class="btn btn-outline">查看完整规则</button>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3 class="rule-title">违规处理规则</h3>
+                    <p class="rule-text">明确违规行为及相应处理措施。</p>
+                    <div class="rule-list">
+                        <div class="rule-list-item">虚假信息：商品下架，扣除信用积分</div>
+                        <div class="rule-list-item">恶意行为：警告、限制功能或封禁账号</div>
+                        <div class="rule-list-item">欺诈行为：永久封禁并保留追究权利</div>
+                        <div class="rule-list-item">多次违规：加重处罚直至永久封禁</div>
+                    </div>
+                    <button class="btn btn-outline">查看完整规则</button>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="rule-title">信用评价规则</h3>
+                    <p class="rule-text">规范信用评价体系，建立信任机制。</p>
+                    <div class="rule-list">
+                        <div class="rule-list-item">评价需客观真实，不得恶意差评</div>
+                        <div class="rule-list-item">评价内容应针对交易本身</div>
+                        <div class="rule-list-item">评价提交后48小时内可修改一次</div>
+                        <div class="rule-list-item">虚假评价将被删除并扣除信用分</div>
+                    </div>
+                    <button class="btn btn-outline">查看完整规则</button>
+                </div>
+                
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="rule-title">隐私保护规则</h3>
+                    <p class="rule-text">保护用户个人信息和隐私安全。</p>
+                    <div class="rule-list">
+                        <div class="rule-list-item">未经同意不得泄露他人联系方式</div>
+                        <div class="rule-list-item">平台对用户个人信息严格保密</div>
+                        <div class="rule-list-item">用户有权查询、更正个人信息</div>
+                        <div class="rule-list-item">详细隐私政策请查看相关页面</div>
+                    </div>
+                    <button class="btn btn-outline">查看完整规则</button>
+                </div>
+            </div>
+        </section>
+        
+   
+        <section>
+            <h2 class="section-title"><i class="fas fa-comments"></i> 问题反馈</h2>
+            
+            <div class="feedback-categories">
+                <div class="feedback-card">
+                    <div class="feedback-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3 class="feedback-title">使用问题</h3>
+                    <p class="feedback-desc">遇到功能使用问题、操作困惑或页面异常</p>
+                    <button class="btn btn-outline">反馈问题</button>
+                </div>
+                
+                <div class="feedback-card">
+                    <div class="feedback-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="feedback-title">故障报告</h3>
+                    <p class="feedback-desc">发现系统故障、页面错误或功能异常</p>
+                    <button class="btn btn-outline">报告故障</button>
+                </div>
+                
+                <div class="feedback-card">
+                    <div class="feedback-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="feedback-title">建议反馈</h3>
+                    <p class="feedback-desc">对平台功能、界面或服务的改进建议</p>
+                    <button class="btn btn-outline">提出建议</button>
+                </div>
+                
+                <div class="feedback-card">
+                    <div class="feedback-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="feedback-title">违规举报</h3>
+                    <p class="feedback-desc">发现用户违规行为、虚假信息或欺诈</p>
+                    <button class="btn btn-outline">举报违规</button>
+                </div>
+            </div>
+            
+           
+            <div class="feedback-form">
+                <h3 style="margin-bottom: 30px; color: var(--dark); font-size: 1.5rem;">提交反馈</h3>
+                
+                <div class="form-group">
+                    <label class="form-label" for="feedbackType">反馈类型</label>
+                    <select class="form-control" id="feedbackType">
+                        <option value="">请选择反馈类型</option>
+                        <option value="bug">故障报告</option>
+                        <option value="suggestion">功能建议</option>
+                        <option value="question">使用问题</option>
+                        <option value="complaint">投诉举报</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="feedbackTitle">反馈标题</label>
+                        <input type="text" class="form-control" id="feedbackTitle" placeholder="请简要描述反馈内容">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="feedbackContact">联系方式</label>
+                        <input type="text" class="form-control" id="feedbackContact" placeholder="邮箱或手机号（选填）">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="feedbackContent">详细描述</label>
+                    <textarea class="form-control" id="feedbackContent" placeholder="请详细描述您遇到的问题、建议或举报内容，尽可能提供详细信息以便我们处理"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">相关截图（可选）</label>
+                    <div style="border: 2px dashed var(--gray-light); border-radius: 8px; padding: 30px; text-align: center; cursor: pointer; transition: var(--transition);">
+                        <div style="font-size: 48px; color: var(--primary); margin-bottom: 15px;">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div style="color: var(--gray); margin-bottom: 10px;">点击或拖拽上传截图</div>
+                        <div style="font-size: 0.85rem; color: var(--gray);">支持JPG、PNG格式，每张不超过5MB</div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-outline" id="saveFeedbackBtn">保存草稿</button>
+                    <button class="btn btn-primary" id="submitFeedbackBtn">提交反馈</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>城科闲置"焕"新站</h3>
+                <p style="margin-bottom: 24px; color: #b0b7c3; line-height: 1.6;">专为城科全体同学打造的二手交易平台，让闲置物品找到新主人，促进校园资源循环利用。</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-qq"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="首页.html" class="footer-link"><i class="fas fa-home"></i> 首页</a></li>
+                    <li><a href="闲置市场.html" class="footer-link"><i class="fas fa-store"></i> 闲置市场</a></li>
+                    <li><a href="焕新广场.html" class="footer-link"><i class="fas fa-users"></i> 焕新广场</a></li>
+                    <li><a href="我的空间.html" class="footer-link"><i class="fas fa-user-circle"></i> 我的空间</a></li>
+                    <li><a href="交易指南.html" class="footer-link"><i class="fas fa-book-open"></i> 交易指南</a></li>
+                    <li><a href="平台公告.html" class="footer-link"><i class="fas fa-bullhorn"></i> 平台公告</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>帮助中心</h3>
+                <ul>
+                    <li><a href="交易指南.html" class="footer-link"><i class="fas fa-question-circle"></i> 新手教程</a></li>
+                    <li><a href="交易指南.html" class="footer-link"><i class="fas fa-shield-alt"></i> 安全指南</a></li>
+                    <li><a href="交易指南.html" class="footer-link"><i class="fas fa-book"></i> 规则说明</a></li>
+                    <li><a href="平台公告.html" class="footer-link"><i class="fas fa-headset"></i> 问题反馈</a></li>
+                    <li><a href="平台公告.html" class="footer-link"><i class="fas fa-file-alt"></i> 更新日志</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>联系我们</h3>
+                <ul>
+                    <li><a href="#" class="footer-link"><i class="fas fa-envelope"></i> contact@ckxzhxz.com</a></li>
+                    <li><a href="#" class="footer-link"><i class="fas fa-phone"></i> 023-12345678</a></li>
+                    <li><a href="#" class="footer-link"><i class="fas fa-map-marker-alt"></i> 重庆市永川区光彩大道368号</a></li>
+                    <li><a href="#" class="footer-link"><i class="far fa-clock"></i> 周一至周五 9:00-18:00</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 城科闲置"焕"新站 - 校园二手交易平台. 保留所有权利. | 设计用于重庆城市科技学院 | <a href="#" style="color: var(--secondary);">隐私政策</a> | <a href="#" style="color: var(--secondary);">用户协议</a></p>
+        </div>
+    </footer>
+
+  
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const searchBtn = document.querySelector('.search-btn');
+            const searchBox = document.querySelector('.search-box');
+            const typeBtns = document.querySelectorAll('.type-btn');
+            const announcementCards = document.querySelectorAll('.announcement-card');
+            const announcementActionBtns = document.querySelectorAll('.announcement-actions button');
+            const activityActionBtns = document.querySelectorAll('.activity-actions button');
+            const ruleActionBtns = document.querySelectorAll('.rule-card button');
+            const feedbackActionBtns = document.querySelectorAll('.feedback-card button');
+            const timeFilter = document.getElementById('timeFilter');
+            const sortFilter = document.getElementById('sortFilter');
+            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+            const saveFeedbackBtn = document.getElementById('saveFeedbackBtn');
+            const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
+            const viewMoreAnnouncementsBtn = document.getElementById('viewMoreAnnouncementsBtn');
+            const viewMoreActivitiesBtn = document.getElementById('viewMoreActivitiesBtn');
+            const viewMoreUpdatesBtn = document.getElementById('viewMoreUpdatesBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const importantBannerBtn = document.querySelector('.important-banner button');
+            
+       
+            function setupSearch() {
+                searchBtn.addEventListener('click', performSearch);
+                searchBox.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            }
+            
+        
+            function performSearch() {
+                const query = searchBox.value.trim();
+                if (query) {
+                    alert(`在平台公告中搜索: ${query}\n在实际网站中将显示相关公告、活动和更新日志`);
+                } else {
+                    alert('请输入搜索关键词');
+                    searchBox.focus();
+                }
+            }
+            
+ 
+            function setupTypeFilter() {
+                typeBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+              
+                        typeBtns.forEach(b => b.classList.remove('active'));
+                   
+                        this.classList.add('active');
+                        
+                        const type = this.getAttribute('data-type');
+                        
+                
+                        announcementCards.forEach(card => {
+                            if (type === 'all') {
+                                card.style.display = 'flex';
+                                setTimeout(() => {
+                                    card.style.opacity = '1';
+                                    card.style.transform = 'translateY(0)';
+                                }, 10);
+                            } else {
+                                const cardType = card.classList.contains(type) ? type : 
+                                               card.classList.contains('important') && type === 'important' ? 'important' :
+                                               card.classList.contains('update') && type === 'update' ? 'update' :
+                                               card.classList.contains('system') && type === 'system' ? 'system' : '';
+                                
+                                if (cardType === type) {
+                                    card.style.display = 'flex';
+                                    setTimeout(() => {
+                                        card.style.opacity = '1';
+                                        card.style.transform = 'translateY(0)';
+                                    }, 10);
+                                } else {
+                                    card.style.opacity = '0';
+                                    card.style.transform = 'translateY(20px)';
+                                    setTimeout(() => {
+                                        card.style.display = 'none';
+                                    }, 300);
+                                }
+                            }
+                        });
+                    });
+                });
+            }
+            
+       
+            function setupAnnouncementActions() {
+                announcementActionBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const announcementCard = this.closest('.announcement-card');
+                        const announcementTitle = announcementCard.querySelector('.announcement-title').textContent;
+                        const buttonText = this.textContent;
+                        
+                        if (buttonText === '查看详情') {
+                            alert(`查看"${announcementTitle}"详情\n在实际网站中将打开公告详情页面`);
+                        } else if (buttonText === '立即了解') {
+                            alert(`了解"${announcementTitle}"相关内容\n在实际网站中将跳转到相关页面`);
+                        } else if (buttonText === '更新日志') {
+                            alert(`查看"${announcementTitle}"的更新日志\n在实际网站中将显示更新详情`);
+                        } else if (buttonText === '反馈问题') {
+                            alert(`反馈"${announcementTitle}"相关的问题\n在实际网站中将打开问题反馈页面`);
+                        } else if (buttonText === '参与活动') {
+                            alert(`参与"${announcementTitle}"活动\n在实际网站中将跳转到活动页面`);
+                        } else if (buttonText === '安全指南') {
+                            alert(`查看"${announcementTitle}"的安全指南\n在实际网站中将跳转到安全指南页面`);
+                        }
+                    });
+                });
+            }
+            
+
+            function setupActivityActions() {
+                activityActionBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const activityCard = this.closest('.activity-card');
+                        const activityTitle = activityCard.querySelector('.activity-title').textContent;
+                        const buttonText = this.textContent;
+                        
+                        if (buttonText === '查看详情') {
+                            alert(`查看"${activityTitle}"详情\n在实际网站中将打开活动详情页面`);
+                        } else if (buttonText === '立即报名') {
+                            alert(`报名参与"${activityTitle}"\n在实际网站中将打开报名页面`);
+                        } else if (buttonText === '参与活动') {
+                            alert(`参与"${activityTitle}"活动\n在实际网站中将跳转到活动页面`);
+                        } else if (buttonText === '我要报名') {
+                            alert(`报名"${activityTitle}"评选\n在实际网站中将打开报名页面`);
+                        } else if (buttonText === '活动回顾') {
+                            alert(`查看"${activityTitle}"活动回顾\n在实际网站中将显示活动总结和精彩瞬间`);
+                        }
+                    });
+                });
+            }
+            
+ 
+            function setupRuleActions() {
+                ruleActionBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const ruleCard = this.closest('.rule-card');
+                        const ruleTitle = ruleCard.querySelector('.rule-title').textContent;
+                        
+                        alert(`查看"${ruleTitle}"完整规则\n在实际网站中将打开完整规则页面`);
+                    });
+                });
+            }
+
+            function setupFeedbackActions() {
+                feedbackActionBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const feedbackCard = this.closest('.feedback-card');
+                        const feedbackTitle = feedbackCard.querySelector('.feedback-title').textContent;
+                        
+                        const feedbackType = document.getElementById('feedbackType');
+                        const feedbackTitleInput = document.getElementById('feedbackTitle');
+                        
+                        const typeMap = {
+                            '使用问题': 'question',
+                            '故障报告': 'bug',
+                            '建议反馈': 'suggestion',
+                            '违规举报': 'complaint'
+                        };
+                        
+                        if (typeMap[feedbackTitle]) {
+                            feedbackType.value = typeMap[feedbackTitle];
+                            feedbackTitleInput.value = `关于${feedbackTitle}的反馈`;
+                            feedbackTitleInput.focus();
+                            
+                      
+                            document.querySelector('.feedback-form').scrollIntoView({ 
+                                behavior: 'smooth', 
+                                block: 'start' 
+                            });
+                        }
+                        
+                        alert(`开始"${feedbackTitle}"反馈\n在实际网站中将自动填充反馈表单`);
+                    });
+                });
+            }
+            
+      
+            function setupFilters() {
+                timeFilter.addEventListener('change', applyFilters);
+                sortFilter.addEventListener('change', applyFilters);
+                
+                resetFiltersBtn.addEventListener('click', function() {
+                    timeFilter.value = 'all';
+                    sortFilter.value = 'newest';
+                    applyFilters();
+                    alert('筛选条件已重置');
+                });
+            }
+            
+ 
+            function applyFilters() {
+                const timeValue = timeFilter.value;
+                const sortValue = sortFilter.value;
+                
+      
+                let timeText = '';
+                switch(timeValue) {
+                    case 'week': timeText = '最近一周'; break;
+                    case 'month': timeText = '最近一个月'; break;
+                    case 'quarter': timeText = '最近三个月'; break;
+                    default: timeText = '全部时间';
+                }
+                
+                let sortText = '';
+                switch(sortValue) {
+                    case 'oldest': sortText = '最早发布'; break;
+                    case 'important': sortText = '重要优先'; break;
+                    default: sortText = '最新发布';
+                }
+                
+                alert(`筛选条件已应用：${timeText}，${sortText}\n在实际网站中将重新筛选和排序公告`);
+            }
+            
+        
+            function setupFeedbackForm() {
+                saveFeedbackBtn.addEventListener('click', function() {
+                    const feedbackTitle = document.getElementById('feedbackTitle').value;
+                    
+                    if (feedbackTitle) {
+                        alert(`反馈"${feedbackTitle}"已保存为草稿\n在实际网站中将保存到草稿箱`);
+                    } else {
+                        alert('请先填写反馈标题');
+                    }
+                });
+                
+                submitFeedbackBtn.addEventListener('click', function() {
+                    const feedbackType = document.getElementById('feedbackType').value;
+                    const feedbackTitle = document.getElementById('feedbackTitle').value;
+                    const feedbackContent = document.getElementById('feedbackContent').value;
+                    
+                    if (!feedbackType) {
+                        alert('请选择反馈类型');
+                        return;
+                    }
+                    
+                    if (!feedbackTitle) {
+                        alert('请填写反馈标题');
+                        return;
+                    }
+                    
+                    if (!feedbackContent) {
+                        alert('请填写详细描述');
+                        return;
+                    }
+                    
+                    const typeNames = {
+                        'bug': '故障报告',
+                        'suggestion': '功能建议',
+                        'question': '使用问题',
+                        'complaint': '投诉举报',
+                        'other': '其他反馈'
+                    };
+                    
+                    alert(`${typeNames[feedbackType]}提交成功\n感谢您的反馈，我们将在3个工作日内处理`);
+                    
+                    document.querySelector('.feedback-form').reset();
+                });
+            }
+            
+        
+            function setupViewMoreButtons() {
+                const viewMoreButtons = [
+                    { btn: viewMoreAnnouncementsBtn, type: '公告' },
+                    { btn: viewMoreActivitiesBtn, type: '活动' },
+                    { btn: viewMoreUpdatesBtn, type: '更新日志' }
+                ];
+                
+                viewMoreButtons.forEach(item => {
+                    if (item.btn) {
+                        item.btn.addEventListener('click', function() {
+                            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 加载中';
+                            setTimeout(() => {
+                                alert(`加载更多${item.type}\n在实际网站中将显示更多相关内容`);
+                                this.innerHTML = `${this.textContent.split(' ')[0]} ${this.textContent.split(' ')[1]} <i class="fas fa-arrow-right"></i>`;
+                            }, 800);
+                        });
+                    }
+                });
+            }
+            
+        
+            function setupBannerButton() {
+                if (importantBannerBtn) {
+                    importantBannerBtn.addEventListener('click', function() {
+                        alert('查看平台维护详情\n在实际网站中将打开公告详情页面');
+                    });
+                }
+            }
+            
+         
+            function setupAuthButtons() {
+                if (loginBtn) {
+                    loginBtn.addEventListener('click', function() {
+                        alert('登录功能\n在实际网站中将跳转到登录页面');
+                    });
+                }
+                
+                if (registerBtn) {
+                    registerBtn.addEventListener('click', function() {
+                        alert('注册功能\n在实际网站中将跳转到注册页面');
+                    });
+                }
+            }
+            
+       
+            function enhanceCardHover() {
+                const cards = document.querySelectorAll('.announcement-card, .activity-card, .rule-card, .feedback-card, .status-item');
+                cards.forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                    });
+                });
+            }
+            
+            setupSearch();
+            setupTypeFilter();
+            setupAnnouncementActions();
+            setupActivityActions();
+            setupRuleActions();
+            setupFeedbackActions();
+            setupFilters();
+            setupFeedbackForm();
+            setupViewMoreButtons();
+            setupBannerButton();
+            setupAuthButtons();
+            enhanceCardHover();
+        });
+    </script>
+</body>
+</html>
